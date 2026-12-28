@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+.git
+robomec-website-static.zip
+Robot .mp4
+server.mjs
+START-WEBSITE.bat
+BUILD-PORTABLE.bat
+DEPLOYMENT-GUIDE.md
