@@ -220,7 +220,7 @@ export function Header() {
             <Link
               href="/services"
               onMouseEnter={() => setMegaOpen(null)}
-              className={`whitespace-nowrap rounded-sm px-3 py-2 text-[13.5px] font-medium transition-colors ${
+              className={`whitespace-nowrap rounded-sm px-2.5 py-2 text-[13.5px] font-medium transition-colors xl:px-3 ${
                 pathname === "/services"
                   ? solidHeader
                     ? "text-navy-700"
@@ -233,15 +233,30 @@ export function Header() {
               {t("Services", "Service")}
             </Link>
 
+            <Link
+              href="/careers"
+              onMouseEnter={() => setMegaOpen(null)}
+              className={`whitespace-nowrap rounded-sm px-2.5 py-2 text-[13.5px] font-medium transition-colors xl:px-3 ${
+                pathname === "/careers"
+                  ? solidHeader
+                    ? "text-navy-700"
+                    : "text-bronze-400"
+                  : solidHeader
+                  ? "text-graphite-800 hover:text-navy-700"
+                  : "text-white/90 hover:text-white"
+              }`}
+            >
+              {t("Careers", "Karriere")}
+            </Link>
+
             <div
               onMouseEnter={() => setMegaOpen("company")}
               className="relative"
             >
               <Link
                 href="/about"
-                className={`flex items-center gap-1 whitespace-nowrap rounded-sm px-3 py-2 text-[13.5px] font-medium transition-colors ${
-                  pathname === "/news" ||
-                  pathname === "/careers"
+                className={`flex items-center gap-1 whitespace-nowrap rounded-sm px-2.5 py-2 text-[13.5px] font-medium transition-colors xl:px-3 ${
+                  pathname === "/news"
                     ? solidHeader
                       ? "text-navy-700"
                       : "text-bronze-400"
