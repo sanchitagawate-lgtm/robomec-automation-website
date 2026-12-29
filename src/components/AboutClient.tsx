@@ -1,7 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import {
   ArrowUpRight,
   Award,
@@ -193,23 +194,91 @@ const QUALITY_PILLARS = [
 
 export function AboutClient() {
   const { locale, t } = useLocale();
+  const [activeId, setActiveId] = useState<string>(SECTION_LINKS[0].id);
+  const navScrollRef = useRef<HTMLDivElement | null>(null);
+  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+
+  useEffect(() => {
+    const updateActive = () => {
+      const scrollMarker = window.scrollY + 190;
+      const nearBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 80;
+
+      if (nearBottom) {
+        setActiveId(SECTION_LINKS[SECTION_LINKS.length - 1].id);
+        return;
+      }
+
+      let current = SECTION_LINKS[0].id;
+      for (const link of SECTION_LINKS) {
+        const el = document.getElementById(link.id);
+        if (el && el.offsetTop <= scrollMarker) {
+          current = link.id;
+        }
+      }
+      setActiveId(current);
+    };
+
+    updateActive();
+    window.addEventListener("scroll", updateActive, { passive: true });
+    window.addEventListener("resize", updateActive, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateActive);
+      window.removeEventListener("resize", updateActive);
+    };
+  }, []);
+
+  useEffect(() => {
+    const activeEl = linkRefs.current[activeId];
+    const container = navScrollRef.current;
+    if (activeEl && container && container.scrollWidth > container.clientWidth) {
+      const targetLeft =
+        activeEl.offsetLeft - container.clientWidth / 2 + activeEl.clientWidth / 2;
+      container.scrollTo({ left: targetLeft, behavior: "smooth" });
+    }
+  }, [activeId]);
 
   return (
     <>
-      {/* Sticky Section Anchor Bar */}
-      <div className="sticky top-[76px] z-30 border-b border-graphite-200 bg-white/95 backdrop-blur-md">
-        <div className="container-corp flex items-center gap-2 overflow-x-auto py-3">
-          {SECTION_LINKS.map((link) => (
-            <a
-              key={link.id}
-              href={`#${link.id}`}
-              className="shrink-0 rounded-sm border border-transparent px-3 py-1.5 text-xs font-semibold text-graphite-600 transition-colors hover:border-graphite-200 hover:bg-graphite-50 hover:text-navy-900"
-            >
-              {locale === "de" ? link.labelDe : link.label}
-            </a>
-          ))}
+      {/* Sticky Section Anchor Bar with Live Scroll-Spy Active Underline */}
+      <nav
+        aria-label="About page sections"
+        className="sticky top-[76px] z-30 border-b border-graphite-200 bg-white/95 shadow-subtle backdrop-blur-md"
+      >
+        <div
+          ref={navScrollRef}
+          className="container-corp flex items-center gap-1 overflow-x-auto sm:gap-2"
+        >
+          {SECTION_LINKS.map((link) => {
+            const isActive = activeId === link.id;
+            return (
+              <a
+                key={link.id}
+                ref={(el) => {
+                  linkRefs.current[link.id] = el;
+                }}
+                href={`#${link.id}`}
+                onClick={() => setActiveId(link.id)}
+                className={`relative shrink-0 whitespace-nowrap px-3 py-3.5 text-xs font-semibold transition-colors sm:px-3.5 ${
+                  isActive
+                    ? "text-navy-900"
+                    : "text-graphite-500 hover:text-navy-700"
+                }`}
+              >
+                {locale === "de" ? link.labelDe : link.label}
+                {isActive && (
+                  <motion.span
+                    layoutId="about-active-underline"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    className="absolute inset-x-0 bottom-0 h-[3px] bg-bronze-500"
+                  />
+                )}
+              </a>
+            );
+          })}
         </div>
-      </div>
+      </nav>
 
       {/* 01 / COMPANY OVERVIEW */}
       <section id="overview" className="scroll-mt-32 bg-white py-20 sm:py-24">
