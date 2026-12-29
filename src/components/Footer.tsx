@@ -90,22 +90,16 @@ export function Footer() {
       <div className="container-corp grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12">
         {/* Brand column */}
         <div className="lg:col-span-4">
-          <Link href="/" className="inline-flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-sm bg-white p-1.5">
-              <img
-                src="/images/logo.webp"
-                alt="Robomec Automation"
-                className="h-full w-full object-contain"
-              />
-            </div>
-            <div>
-              <div className="font-display text-lg font-extrabold tracking-[-0.02em] text-white">
-                ROBOMEC
-              </div>
-              <div className="font-mono text-[10px] tracking-[0.2em] text-graphite-300">
-                AUTOMATION
-              </div>
-            </div>
+          <Link
+            href="/"
+            aria-label="Robomec Automation Home"
+            className="inline-flex items-center rounded-sm bg-white px-3 py-2 shadow-sm"
+          >
+            <img
+              src="/images/logo.webp"
+              alt="Robomec Automation"
+              className="h-9 w-auto object-contain"
+            />
           </Link>
 
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-graphite-300">

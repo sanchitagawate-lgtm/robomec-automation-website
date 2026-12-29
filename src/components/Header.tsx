@@ -113,46 +113,50 @@ export function Header() {
         }`}
       >
         <div className="container-corp flex h-[76px] items-center justify-between gap-4">
-          {/* Logo */}
-          <Link href="/" className="group flex shrink-0 items-center gap-3">
+          {/* Logo (symbol + RoboMecAutomation wordmark only) */}
+          <Link
+            href="/"
+            aria-label="Robomec Automation Home"
+            className="group flex shrink-0 items-center"
+          >
             <div
-              className={`flex h-10 w-10 items-center justify-center rounded-sm p-1 transition-colors ${
-                solidHeader ? "bg-navy-900/5" : "bg-white"
+              className={`flex items-center rounded-sm transition-colors ${
+                solidHeader ? "bg-transparent px-0 py-1" : "bg-white px-2.5 py-1.5 shadow-sm"
               }`}
             >
               <img
                 src="/images/logo.webp"
                 alt="Robomec Automation"
-                className="h-full w-full object-contain"
+                className="h-8 w-auto object-contain sm:h-9"
               />
-            </div>
-            <div className="leading-none">
-              <div
-                className={`font-display text-[17px] font-extrabold tracking-[-0.02em] ${
-                  solidHeader ? "text-navy-900" : "text-white"
-                }`}
-              >
-                ROBOMEC
-              </div>
-              <div
-                className={`mt-0.5 font-mono text-[10px] tracking-[0.18em] ${
-                  solidHeader ? "text-graphite-500" : "text-white/75"
-                }`}
-              >
-                AUTOMATION
-              </div>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden items-center gap-1 lg:flex">
+          <nav className="hidden items-center gap-0.5 lg:flex xl:gap-1">
+            <Link
+              href="/about"
+              onMouseEnter={() => setMegaOpen(null)}
+              className={`whitespace-nowrap rounded-sm px-3 py-2 text-[13.5px] font-medium transition-colors ${
+                pathname === "/about"
+                  ? solidHeader
+                    ? "text-navy-700"
+                    : "text-bronze-400"
+                  : solidHeader
+                  ? "text-graphite-800 hover:text-navy-700"
+                  : "text-white/90 hover:text-white"
+              }`}
+            >
+              {t("About Us", "Über uns")}
+            </Link>
+
             <div
               onMouseEnter={() => setMegaOpen("products")}
               className="relative"
             >
               <Link
                 href="/products"
-                className={`flex items-center gap-1.5 rounded-sm px-3 py-2 text-[13.5px] font-medium transition-colors ${
+                className={`flex items-center gap-1 whitespace-nowrap rounded-sm px-3 py-2 text-[13.5px] font-medium transition-colors ${
                   pathname.startsWith("/products")
                     ? solidHeader
                       ? "text-navy-700"
@@ -177,10 +181,9 @@ export function Header() {
             >
               <Link
                 href="/solutions"
-                className={`flex items-center gap-1.5 rounded-sm px-3 py-2 text-[13.5px] font-medium transition-colors ${
+                className={`flex items-center gap-1 whitespace-nowrap rounded-sm px-3 py-2 text-[13.5px] font-medium transition-colors ${
                   pathname === "/solutions" ||
-                  pathname === "/industries" ||
-                  pathname === "/services"
+                  pathname === "/industries"
                     ? solidHeader
                       ? "text-navy-700"
                       : "text-bronze-400"
@@ -201,7 +204,7 @@ export function Header() {
             <Link
               href="/projects"
               onMouseEnter={() => setMegaOpen(null)}
-              className={`rounded-sm px-3 py-2 text-[13.5px] font-medium transition-colors ${
+              className={`whitespace-nowrap rounded-sm px-3 py-2 text-[13.5px] font-medium transition-colors ${
                 pathname === "/projects"
                   ? solidHeader
                     ? "text-navy-700"
@@ -214,14 +217,29 @@ export function Header() {
               {t("Projects", "Projekte")}
             </Link>
 
+            <Link
+              href="/services"
+              onMouseEnter={() => setMegaOpen(null)}
+              className={`whitespace-nowrap rounded-sm px-3 py-2 text-[13.5px] font-medium transition-colors ${
+                pathname === "/services"
+                  ? solidHeader
+                    ? "text-navy-700"
+                    : "text-bronze-400"
+                  : solidHeader
+                  ? "text-graphite-800 hover:text-navy-700"
+                  : "text-white/90 hover:text-white"
+              }`}
+            >
+              {t("Services", "Service")}
+            </Link>
+
             <div
               onMouseEnter={() => setMegaOpen("company")}
               className="relative"
             >
               <Link
                 href="/about"
-                className={`flex items-center gap-1.5 rounded-sm px-3 py-2 text-[13.5px] font-medium transition-colors ${
-                  pathname === "/about" ||
+                className={`flex items-center gap-1 whitespace-nowrap rounded-sm px-3 py-2 text-[13.5px] font-medium transition-colors ${
                   pathname === "/news" ||
                   pathname === "/careers"
                     ? solidHeader
@@ -240,22 +258,6 @@ export function Header() {
                 />
               </Link>
             </div>
-
-            <Link
-              href="/services"
-              onMouseEnter={() => setMegaOpen(null)}
-              className={`rounded-sm px-3 py-2 text-[13.5px] font-medium transition-colors ${
-                pathname === "/services"
-                  ? solidHeader
-                    ? "text-navy-700"
-                    : "text-bronze-400"
-                  : solidHeader
-                  ? "text-graphite-800 hover:text-navy-700"
-                  : "text-white/90 hover:text-white"
-              }`}
-            >
-              {t("Services", "Service")}
-            </Link>
           </nav>
 
           {/* Right Controls */}
